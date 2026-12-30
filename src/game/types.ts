@@ -106,6 +106,7 @@ export interface FloatingText {
   color: string;
   isCrit?: boolean;
   isHeal?: boolean;
+  offsetX?: number;
 }
 
 export interface SpellEffect {

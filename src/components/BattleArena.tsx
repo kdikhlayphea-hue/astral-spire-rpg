@@ -133,7 +133,8 @@ export const BattleArena: React.FC<Props> = ({
 
   function pushFloat(uid: string, text: string, color: string, isCrit = false, isHeal = false) {
     const id = floatIdRef.current++;
-    setFloats((prev) => [...prev.slice(-14), { id, uid, text, color, isCrit, isHeal }]);
+    const offsetX = Math.round((Math.random() - 0.5) * 44);
+    setFloats((prev) => [...prev.slice(-14), { id, uid, text, color, isCrit, isHeal, offsetX }]);
     window.setTimeout(() => {
       setFloats((prev) => prev.filter((x) => x.id !== id));
     }, 900);
@@ -429,10 +430,11 @@ export const BattleArena: React.FC<Props> = ({
         {uFloats.map((fl) => (
           <div
             key={fl.id}
-            className={`absolute -top-3 left-1/2 pointer-events-none whitespace-nowrap font-display font-black anim-dmg z-30 ${
+            className={`absolute -top-3 pointer-events-none whitespace-nowrap font-display font-black anim-dmg z-30 ${
               fl.isCrit ? 'text-lg' : fl.isHeal ? 'text-xs' : 'text-sm'
             }`}
             style={{
+              left: `calc(50% + ${fl.offsetX ?? 0}px)`,
               color: fl.color,
               textShadow: '0 2px 8px rgba(0,0,0,0.95)',
             }}
@@ -458,7 +460,7 @@ export const BattleArena: React.FC<Props> = ({
       >
         <img
           src="./assets/bg_dungeon_battle.jpg"
-          alt="Dungeon Arena"
+          alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A0714]/70 via-transparent to-[#0A0714]/88 pointer-events-none" />
