@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0a0714;
+  --bg-surface: #161028;
+  --bg-panel: #1e1636;
+  --accent-gold: #d4af5f;
+  --accent-gold-bright: #f4d58d;
+  --accent-cyan: #45e3ff;
+  --accent-violet: #a855f7;
+  --semantic-enemy: #e11d48;
+  --semantic-ally: #10b981;
+  --text-primary: #f5f2ff;
+  --text-muted: #9d93b8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: "Cinzel", "Noto Sans Thai", serif;
+}
+
+.gold-btn {
+  background: linear-gradient(180deg, #f6d78a 0%, #c8963e 100%);
+  border: 1.5px solid rgba(255, 241, 194, 0.85);
+  color: #160d24;
+  box-shadow: 0 0 24px rgba(212, 175, 95, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gold-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 32px rgba(244, 213, 141, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.gold-btn:active {
+  transform: scale(0.96);
+}
+
+.gold-btn:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(28, 20, 50, 0.92) 0%, rgba(14, 9, 28, 0.94) 100%);
+  border: 1px solid rgba(212, 175, 95, 0.42);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(244, 213, 141, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.015); }
+}
+
+@keyframes attackLungeRight {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(36px) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes attackLungeLeft {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(-36px) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes hitFlash {
+  0% { filter: brightness(2.4) saturate(0.5); transform: translateX(-4px); }
+  50% { filter: brightness(1.8) hue-rotate(-30deg); transform: translateX(5px); }
+  100% { filter: brightness(1); transform: translateX(0); }
+}
+
+@keyframes damageFloat {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+  18% { opacity: 1; transform: translate(-50%, -14px) scale(1.18); }
+  75% { opacity: 1; transform: translate(-50%, -36px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -56px) scale(0.92); }
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(6px, -4px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 3px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(244, 213, 141, 0.55), inset 0 0 8px rgba(69, 227, 255, 0.35); }
+  50% { box-shadow: 0 0 26px rgba(244, 213, 141, 0.95), inset 0 0 16px rgba(69, 227, 255, 0.65); }
+}
+
+@keyframes spellBurst {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.3); }
+  60% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.anim-float { animation: floatSlow 3.6s ease-in-out infinite; }
+.anim-idle { animation: idleBob 2.6s ease-in-out infinite; }
+.anim-lunge-right { animation: attackLungeRight 0.28s ease-out; }
+.anim-lunge-left { animation: attackLungeLeft 0.28s ease-out; }
+.anim-hit { animation: hitFlash 0.24s ease-out; }
+.anim-dmg { animation: damageFloat 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-shake { animation: screenShake 0.26s ease-in-out; }
+.anim-ult-ready { animation: pulseGlow 1.3s ease-in-out infinite; }
+.anim-spell { animation: spellBurst 0.55s ease-out forwards; }
+.anim-spin-slow { animation: spinSlow 28s linear infinite; }
+
+.safe-pad {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+  padding-top: max(0.45rem, env(safe-area-inset-top));
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+}
+
+/* Force-hide portrait warning in landscape, show cleanly on narrow portrait screens */
+.portrait-guard {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 720px) {
+  .portrait-guard {
+    display: flex;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 7, 20, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 95, 0.4);
+  border-radius: 999px;
+}
